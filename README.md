@@ -49,6 +49,8 @@ We did not need these:
 
 ## Signing PDFs
 
+<img src="docs/screenshot.png" width="500" alt="MacSign showing a PDF, with the signature stamp ready to be placed">
+
 MacSign is a small native app that signs a PDF with the certificate on the token
 and adds a visible stamp with the signer's name and the time, like DigiSign's
 app. It needs the token driver from the setup above, macOS 15 or newer, and
