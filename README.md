@@ -53,13 +53,7 @@ We did not need these:
 
 MacSign is a small native app that signs a PDF with the certificate on the token
 and adds a visible stamp with the signer's name and the time, like DigiSign's
-app. It needs the token driver from the setup above, macOS 15 or newer, and
-Xcode to build:
-
-```sh
-./scripts/build-app.sh
-open build/MacSign.app
-```
+app. It needs the token driver from the setup above and macOS 15 or newer.
 
 1. Drop a PDF on the window, or use Open….
 2. Choose the page and drag the stamp into place.
@@ -68,12 +62,39 @@ open build/MacSign.app
 The original file isn't modified unless you choose to save over it. The signature
 is appended to the PDF, so signatures already in it stay valid.
 
-Limitations:
+### Installing
+
+1. Download the zip from the
+   [latest release](https://github.com/mgax/macsign/releases/latest), unpack it,
+   and move MacSign to Applications.
+2. Open it. macOS will refuse, because the app isn't notarized by Apple.
+3. Go to System Settings → Privacy & Security, scroll down, and click Open Anyway.
+
+Releases are built by [GitHub Actions](.github/workflows/release.yml), which also
+publishes a signed statement of which commit each zip was built from. To check a
+download, use the [GitHub CLI](https://cli.github.com/) with the command in the
+release notes. Check the zip itself; Safari may unpack it and move it to the
+Trash.
+
+### Building
+
+To build it yourself, with Xcode installed:
+
+```sh
+./scripts/build-app.sh
+open build/MacSign.app
+```
+
+Run the tests with `swift test`. They use a throwaway key, not the token.
+
+To publish a release, open the
+[Release workflow](https://github.com/mgax/macsign/actions/workflows/release.yml),
+click Run workflow, and enter a version number.
+
+### Limitations
 
 - The signing time comes from the Mac's clock; there is no trusted timestamp.
 - Encrypted PDFs, XFA forms and PDFs certified against changes are refused.
 - The app adds a new signature field; it doesn't fill in an existing empty one.
 - On rotated pages, Preview and other PDFKit-based apps may not show the stamp.
   It is in the file, and other viewers show it.
-
-Run the tests with `swift test`. They use a throwaway key, not the token.
