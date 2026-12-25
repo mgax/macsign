@@ -11,6 +11,9 @@ struct MacSignApp: App {
                 .onOpenURL { model.open($0) }
         }
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About MacSign") { showAboutPanel() }
+            }
             CommandGroup(replacing: .newItem) {
                 Button("Open…") { model.chooseFile() }
                     .keyboardShortcut("o")
@@ -18,4 +21,19 @@ struct MacSignApp: App {
             }
         }
     }
+}
+
+@MainActor
+private func showAboutPanel() {
+    let centered = NSMutableParagraphStyle()
+    centered.alignment = .center
+    let link = NSAttributedString(
+        string: "github.com/mgax/macsign",
+        attributes: [
+            .link: URL(string: "https://github.com/mgax/macsign")!,
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .paragraphStyle: centered,
+        ])
+    NSApplication.shared.orderFrontStandardAboutPanel(options: [.credits: link])
+    NSApplication.shared.activate()
 }
