@@ -1,7 +1,9 @@
 # macsign
 
-How to log in to ANAF's SPV (Spațiul Privat Virtual) from a Mac, using a
-DigiSign certificate on a SafeNet USB token.
+Using a DigiSign certificate on a SafeNet USB token from a Mac:
+
+- [set up the token](#setup) and log in to ANAF's SPV (Spațiul Privat Virtual);
+- [sign PDFs](#signing-pdfs) with the MacSign app in this repo.
 
 Tested with a SafeNet "Token JC" on macOS 27.2.1 (Apple Silicon).
 
@@ -44,3 +46,32 @@ We did not need these:
   [registered with ANAF](https://digisign.ro/certificate-registration-procedure-anaf/),
   or, if it was renewed, that the
   [renewal was submitted](https://digisign.ro/instructions-renewal-anaf-electronic-certificate/).
+
+## Signing PDFs
+
+MacSign is a small native app that signs a PDF with the certificate on the token
+and adds a visible stamp with the signer's name and the time, like DigiSign's
+app. It needs the token driver from the setup above, macOS 15 or newer, and
+Xcode to build:
+
+```sh
+./scripts/build-app.sh
+open build/MacSign.app
+```
+
+1. Drop a PDF on the window, or use Open….
+2. Choose the page and drag the stamp into place.
+3. Click Sign…, choose where to save, and enter the token PIN when macOS asks.
+
+The original file isn't modified unless you choose to save over it. The signature
+is appended to the PDF, so signatures already in it stay valid.
+
+Limitations:
+
+- The signing time comes from the Mac's clock; there is no trusted timestamp.
+- Encrypted PDFs, XFA forms and PDFs certified against changes are refused.
+- The app adds a new signature field; it doesn't fill in an existing empty one.
+- On rotated pages, Preview and other PDFKit-based apps may not show the stamp.
+  It is in the file, and other viewers show it.
+
+Run the tests with `swift test`. They use a throwaway key, not the token.
