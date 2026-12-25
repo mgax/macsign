@@ -30,7 +30,7 @@ private func showAboutPanel() {
     let link = NSAttributedString(
         string: "github.com/mgax/macsign",
         attributes: [
-            .link: URL(string: "https://github.com/mgax/macsign")!,
+            .link: URL(string: "https://github.com/mgax/macsign#readme")!,
             .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
             .paragraphStyle: centered,
         ])

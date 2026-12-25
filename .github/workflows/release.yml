@@ -61,7 +61,7 @@ jobs:
         run: |
           cat > notes.md <<END
           Built by [GitHub Actions]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID) from commit $GITHUB_SHA.
-          See the README for [how to install it](https://github.com/$GH_REPO#installing). To check where the download came from:
+          See the README for [how to install it](https://github.com/$GH_REPO#sign-pdfs). To check where the download came from:
 
           \`\`\`sh
           gh attestation verify MacSign-$VERSION.zip --repo $GH_REPO \\
